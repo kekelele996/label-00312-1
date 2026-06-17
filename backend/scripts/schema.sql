@@ -102,6 +102,21 @@ CREATE TABLE IF NOT EXISTS `favorite` (
     INDEX `idx_favorite_product` (`product_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='收藏表';
 
+-- Browse history table
+CREATE TABLE IF NOT EXISTS `browse_history` (
+    `id` BIGINT AUTO_INCREMENT PRIMARY KEY,
+    `user_id` BIGINT NOT NULL,
+    `product_id` BIGINT NOT NULL,
+    `ip_address` VARCHAR(45) NULL COMMENT '浏览时的IP地址',
+    `created_at` DATETIME(6) NOT NULL,
+    UNIQUE KEY `uk_user_product` (`user_id`, `product_id`),
+    CONSTRAINT `fk_browse_history_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE,
+    CONSTRAINT `fk_browse_history_product` FOREIGN KEY (`product_id`) REFERENCES `wifi_product` (`id`) ON DELETE CASCADE,
+    INDEX `idx_browse_history_user_time` (`user_id`, `created_at`),
+    INDEX `idx_browse_history_product` (`product_id`),
+    INDEX `idx_browse_history_ip` (`ip_address`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='浏览历史表';
+
 -- Comment table
 CREATE TABLE IF NOT EXISTS `comment` (
     `id` BIGINT AUTO_INCREMENT PRIMARY KEY,

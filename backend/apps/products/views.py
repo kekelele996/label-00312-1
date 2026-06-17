@@ -8,6 +8,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated, IsAdminUser
 from django.db.models import Q
 from utils.response import ApiResponse
 from utils.pagination import StandardPagination
+from utils.ip import get_client_ip
 from .models import WiFiProduct
 from .serializers import (
     WiFiProductListSerializer,
@@ -80,7 +81,13 @@ class ProductDetailView(APIView):
                 message='产品不存在',
                 status_code=status.HTTP_404_NOT_FOUND
             )
-        
+
+        if request.user.is_authenticated:
+            from apps.browse_history.models import BrowseHistory
+            ip_address = get_client_ip(request)
+            BrowseHistory.add_history(request.user, product, ip_address)
+            logger.info(f'用户浏览产品: user={request.user.username}, product_id={pk}')
+
         serializer = WiFiProductDetailSerializer(product, context={'request': request})
         return ApiResponse.success(data=serializer.data)
 

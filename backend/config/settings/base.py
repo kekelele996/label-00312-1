@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     'apps.products',
     'apps.favorites',
     'apps.comments',
+    'apps.browse_history',
 ]
 
 MIDDLEWARE = [

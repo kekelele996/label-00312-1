@@ -16,6 +16,7 @@ urlpatterns = [
     path('api/products/', include('apps.products.urls')),
     path('api/favorites/', include('apps.favorites.urls')),
     path('api/comments/', include('apps.comments.urls')),
+    path('api/browse-history/', include('apps.browse_history.urls')),
     
     # API Documentation
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),

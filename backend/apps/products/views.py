@@ -81,6 +81,10 @@ class ProductDetailView(APIView):
                 status_code=status.HTTP_404_NOT_FOUND
             )
         
+        if request.user.is_authenticated:
+            from apps.browsing_history.models import BrowsingHistory
+            BrowsingHistory.record_view(request.user, product)
+        
         serializer = WiFiProductDetailSerializer(product, context={'request': request})
         return ApiResponse.success(data=serializer.data)
 

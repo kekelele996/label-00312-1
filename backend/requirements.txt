@@ -1,0 +1,29 @@
+# Django Core
+Django==4.2.11
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+django-filter==23.5
+
+# Database
+mysqlclient==2.2.4
+PyMySQL==1.1.0
+
+# Authentication
+djangorestframework-simplejwt==5.3.1
+PyJWT==2.8.0
+
+# API Documentation
+drf-spectacular==0.27.1
+
+# Cache
+django-redis==5.4.0
+redis==5.0.1
+
+# Utils
+python-dotenv==1.0.1
+Pillow==10.2.0
+gunicorn==21.2.0
+
+# WeChat
+requests==2.31.0
+cryptography==42.0.2
